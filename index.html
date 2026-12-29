@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manu Yaji portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Manu Yaji is a business analyst in Chicago who works across data, AI, products and programs. You only have to ask him once. He’ll see it through.">
+<meta name="theme-color" content="#040816">
+<link rel="canonical" href="https://manuyaji.com/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manuyaji.com/">
+<meta property="og:site_name" content="Manu Yaji">
+<meta property="og:title" content="Manu Yaji">
+<meta property="og:description" content="Business analyst in Chicago, working across data, AI, products and programs.">
+<meta property="og:image" content="https://manuyaji.com/images/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manu Yaji beside the Chicago River at night, next to the words: You only have to ask me once. I’ll see it through.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Which page shows is set on <html>, so the right one is there from the first paint.
+{
+  const root = document.documentElement;
+  const pages = ['home', 'story', 'work', 'experience', 'try', 'outside'];
+  const cases = ['campaign', 'accounts', 'agent', 'devices', 'services', 'program'];
+  self.readHash = () => {
+    const [page, sub] = location.hash.slice(1).split('-');
+    root.dataset.page = pages.includes(page) ? page : 'home';
+    root.dataset.case = page === 'work' && cases.includes(sub) ? sub : cases[0];
+    root.dataset.ex = page === 'try' && sub === 'question' ? sub : 'number';
+  };
+  readHash();
+}
+</script>
+<style>
+/* Type: Anek, drawn in Mumbai. Anek Latin for the text, Anek Kannada for the names of places in Karnataka. */
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Anek Kannada";src:url(fonts/anek-kannada.woff2) format("woff2");font-weight:100 800;font-display:swap}
+
+/* Colour: the night sky, river and blue-lit tower in the photo on the home page. */
+:root{color-scheme:dark;
+  --night:#040816; --river:#16293d; --crown:#3450f2; --light:#eef1f8; --steel:#a7b4c4; --rule:#2a3b50;
+  --paper:#f7f8fc; --ink:#0d1526; --ground:var(--night); --gut:clamp(16px,5vw,64px); --head:76px}
+[data-page=story]{--ground:#0b130d; --river:#1b2c22; --rule:#2d4235; --steel:#a9b8ad}
+[data-page=outside]{--ground:#030604; --rule:#27322a; --steel:#a9b3aa}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 12px)}
+body{margin:0;background:var(--ground);color:var(--light);font:400 18px/1.5 "Anek Latin",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1{font-size:clamp(34px,5.2vw,62px);font-weight:750;font-stretch:112%;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h1:focus{outline:0}
+h2{font-size:26px;font-weight:700;font-stretch:108%;line-height:1.15}
+h3{font-size:18px;font-weight:700;line-height:1.3}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--crown);text-decoration-thickness:3px;text-underline-offset:6px}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+.mail :focus-visible{outline-color:var(--ink)}
+.wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:1px 22px 0;border:2px solid var(--crown);border-radius:12px;background:var(--crown);color:#fff;font:650 17px/1.2 "Anek Latin",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#4a64ff;border-color:#4a64ff}
+.btn.line{background:none;border-color:var(--rule)}
+.btn.line:hover{border-color:var(--light)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* One page at a time. Without the script they all show, one after the other. */
+[data-page] main>section{display:none}
+[data-page=home] #home,[data-page=story] #story,[data-page=work] #work,[data-page=experience] #experience,[data-page=try] #try,[data-page=outside] #outside{display:block}
+
+/* Menu */
+body>header{position:sticky;top:0;z-index:9;transition:background .2s}
+[data-scrolled] body>header{background:color-mix(in srgb,var(--ground) 95%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header .wrap{display:flex;align-items:center;gap:8px 28px;min-height:var(--head)}
+header .name img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--rule)}
+header .name{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:22px;font-weight:750;font-stretch:115%;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px clamp(16px,2vw,26px)}
+nav a{display:inline-block;padding-top:3px;line-height:38px;color:var(--steel);font-weight:550;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+nav a:hover{color:var(--light)}
+nav a[aria-current]{color:var(--light);border-bottom-color:var(--crown)}
+header .btn{min-height:44px;padding-inline:18px}
+
+/* Top of a page: words on the left, a photo running off the right edge into the dark */
+.top{position:relative;display:grid;align-items:center;min-height:clamp(540px,90svh,780px);margin-top:calc(-1*var(--head));padding-block:calc(var(--head) + 20px) 36px}
+.top .photo{position:absolute;inset:0 0 0 auto;width:58%}
+.top .photo img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.top .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--ground),transparent 130px),linear-gradient(transparent 78%,var(--ground))}
+.top h1,.top h2,.top p{position:relative;z-index:1;max-width:min(560px,50vw)}
+.top .go{max-width:min(640px,52vw)}
+#home h1{font-size:clamp(58px,9.4vw,122px);font-weight:800;font-stretch:125%;line-height:.92;letter-spacing:-.03em;max-width:none;white-space:nowrap}
+.lead{margin-top:22px;font-size:clamp(25px,2.9vw,38px);font-weight:600;font-stretch:104%;line-height:1.16}
+.lead span{display:block}
+.intro{margin-top:20px;font-size:19px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+.good{padding-block:30px 56px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(28px,4vw,56px);margin-top:20px}
+.three>div{display:grid;grid-template-rows:auto 1fr auto;justify-items:start;padding-top:18px;border-top:1px solid var(--rule)}
+.three h3{font-size:21px;font-stretch:106%}
+.three p{margin-block:8px 6px;color:var(--steel);font-size:17px}
+.three a{display:inline-block;padding-block:9px;font-weight:600}
+.band{background:var(--crown);color:#fff}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px;padding-block:38px}
+.band p{flex:1 1 420px;font-size:clamp(24px,2.7vw,34px);font-weight:650;font-stretch:104%;line-height:1.16}
+.band .btn{background:#fff;border-color:#fff;color:var(--ink)}
+.band .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Story */
+#story .top{min-height:clamp(460px,68svh,600px)}
+#story .top .photo img{object-position:50% 62%;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 42%);mask-image:linear-gradient(90deg,transparent 8%,#000 42%)}
+.kn{font-family:"Anek Kannada","Anek Latin",sans-serif;font-weight:500}
+.cap{margin-top:26px;color:var(--steel);font-size:16.5px}
+.stops{list-style:none;margin-block:0;padding:22px 0 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 40px}
+.stops li{position:relative;display:grid;grid-template-rows:auto auto auto 1fr;align-content:start}
+.miles{position:relative;padding-bottom:24px;color:var(--steel);font-size:16px}
+.miles::before,.miles::after{content:"";position:absolute;left:0;border-radius:9px}
+.miles::before{bottom:7px;right:-40px;height:3px;background:var(--rule)}
+.miles::after{bottom:2px;width:13px;height:13px;background:var(--light)}
+.stops li:last-child .miles::before{right:0;background:linear-gradient(90deg,var(--rule),transparent)}
+.tile{margin-top:14px;aspect-ratio:2.2/1;border-radius:10px;overflow:hidden;background:var(--river);display:grid;place-items:center}
+.tile img{width:100%;height:100%;object-fit:cover}
+.name .tile{aspect-ratio:4.4/1}
+.tile .kn{font-size:clamp(38px,4vw,50px);line-height:1.5}
+.stops li:nth-child(3) .miles::before{right:0}
+.stops h2{margin-top:18px}
+.stops .when{font-size:16px;font-weight:400;font-stretch:100%;color:var(--steel);display:block;margin-top:2px}
+.stops p{margin-top:8px;font-size:17px}
+
+.comeback{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,372px);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:60px;border-radius:16px;overflow:hidden;background:var(--river)}
+.say{padding:28px 0 28px clamp(20px,3.4vw,44px)}
+.say h2{font-size:clamp(28px,3.6vw,44px);font-stretch:112%;line-height:1.06}
+.say p{margin-top:14px;font-size:19px}
+.clip{position:relative;align-self:stretch}
+.clip video{display:block;width:100%;height:100%;aspect-ratio:10/9;object-fit:cover;background:#111}
+.clip .btn{position:absolute;right:14px;bottom:14px;min-height:44px;background:#fff;border-color:#fff;color:var(--ink)}
+.clip .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Work: two halves that fit */
+.low{min-height:clamp(330px,47svh,430px);padding-bottom:26px}
+.low h1{font-size:clamp(34px,4.4vw,54px)}
+#work .low img{object-position:50% 62%}
+#try .low{min-height:clamp(380px,55svh,500px)}
+#try .low .photo{top:58px;width:78%}
+#try .low img{object-position:50% 12%;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 42%);mask-image:linear-gradient(90deg,transparent 2%,#000 42%)}
+#try .low .photo::after{background:linear-gradient(var(--ground),transparent 70px),linear-gradient(transparent 72%,var(--ground))}
+#work .page{padding-bottom:56px}
+.pick{position:relative;z-index:1;font-size:20px;font-weight:600;line-height:1.4}
+.tabs{position:relative;z-index:1;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tabs a{padding:1px 18px 0;line-height:42px;border:2px solid var(--rule);border-radius:12px;background:var(--river);color:var(--light);font-weight:600}
+.tabs a:hover{border-color:var(--light)}
+.tabs a[aria-current]{border-color:var(--crown);background:var(--crown);color:#fff}
+.case{display:grid;grid-template-columns:1fr 1fr;margin-block:22px 48px}
+[data-page] .case{display:none;margin-bottom:0}
+[data-case=campaign] #case-campaign,[data-case=accounts] #case-accounts,[data-case=agent] #case-agent,[data-case=devices] #case-devices,[data-case=services] #case-services,[data-case=program] #case-program{display:grid}
+.ask,.half{position:relative;display:grid;align-content:space-between;gap:26px;min-height:236px;padding:26px clamp(20px,3vw,38px) 28px}
+.ask{background:var(--river);border-radius:16px 0 0 16px;padding-right:56px}
+.half{background:var(--crown);color:#fff;border-radius:0 16px 16px 0;padding-left:56px;animation:fit .45s cubic-bezier(.2,.9,.25,1)}
+.half::before{content:"";position:absolute;left:-25px;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:50%;background:inherit}
+@keyframes fit{from{transform:translateX(34px)}}
+.ask h2,.half h2{font-size:17px;font-weight:550;font-stretch:100%;opacity:.86}
+.ask p,.half p{font-size:clamp(25px,3vw,40px);font-weight:700;font-stretch:106%;line-height:1.1;text-wrap:balance}
+.rest{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:26px clamp(24px,3.4vw,48px);margin-top:28px}
+.rest p{margin-top:6px;color:var(--steel);font-size:17.5px}
+.again{grid-column:1/-1;padding:16px 20px 18px;border-radius:12px;background:var(--river)}
+.again p{max-width:80ch;color:var(--light)}
+.more{grid-column:1/-1;justify-self:start;text-align:center}
+
+.also{margin-top:44px;padding-top:34px;border-top:1px solid var(--rule)}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(24px,3.4vw,48px);margin-top:16px}
+.six h3{padding-bottom:9px;border-bottom:3px solid var(--crown);font-size:20px;font-stretch:106%}
+.six h4{margin:16px 0 0;font-size:18px;line-height:1.3}
+.six h4 span{margin-left:6px;font-weight:400;font-size:16px;color:var(--steel);white-space:nowrap}
+.six p{margin-top:3px;color:var(--steel);font-size:17px}
+
+/* Experience */
+#experience .top{min-height:clamp(420px,64svh,560px)}
+#experience h1{font-size:clamp(34px,4.4vw,54px)}
+#experience .top .photo{top:40px}
+#experience .top .photo img{object-position:50% 0}
+.cv{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:40px clamp(32px,5vw,76px);padding-block:26px 60px}
+.job{padding-block:18px 20px;border-top:1px solid var(--rule)}
+.job header{position:static;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-bottom:6px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.job h3,.side h3{font-size:20px;font-stretch:106%}
+.job .when{color:var(--steel);font-size:16.5px}
+.job ul,.side ul{margin:8px 0 0;padding:0;list-style:none}
+.job li{position:relative;padding:3px 0 3px 20px;color:var(--steel);line-height:1.42}
+.job li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:2px;background:var(--crown)}
+.cv h2{margin-bottom:14px}
+.side section{padding-block:13px;border-top:1px solid var(--rule)}
+.side .skill{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 12px;align-items:baseline}
+.side .skill h3{font-size:18px;font-stretch:100%}
+.side .skill p{margin:0}
+.side section p{margin-top:3px;color:var(--steel);font-size:17px}
+.side h2:not(:first-child){margin-top:24px}
+
+/* Try it */
+#try .page{padding-bottom:56px}
+.sub{margin-top:14px;max-width:66ch;color:var(--steel)}
+.desk{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:28px clamp(24px,3.4vw,48px);margin-top:28px;align-items:start}
+.mail{background:var(--paper);color:var(--ink);border-radius:14px;padding:22px 26px 24px}
+.mail .subject{padding-bottom:12px;border-bottom:1px solid #d5dae6;font-weight:650}
+.mail .body{margin-top:16px;font-size:clamp(21px,2.1vw,26px);font-weight:500;line-height:1.32}
+.mail b{font-weight:750;white-space:nowrap}
+.notes{margin-top:10px;font-size:17px;color:#3a465c}
+.bars{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 12px;margin-top:18px;font-size:16px;color:#3a465c}
+.bars i{display:block;height:16px;border-radius:3px;background:#b9c2d3;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bars i.now{background:var(--crown)}
+.bars span:nth-child(3n){text-align:right;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.mail .go{margin-top:22px}
+.mail .btn.line{color:var(--ink);border-color:#aab4c7}
+.mail .btn.line:hover{border-color:var(--ink)}
+.verdict{margin-top:16px;font-weight:650;line-height:1.35}
+.verdict:empty{display:none}
+.checks{display:grid;gap:10px;margin-top:20px}
+.check{display:grid;grid-template-columns:28px 1fr;gap:4px 14px;width:100%;min-height:56px;padding:14px 18px 12px;border:2px solid var(--rule);border-radius:12px;background:none;color:var(--light);font:650 18px/1.3 "Anek Latin",system-ui,sans-serif;text-align:left;cursor:pointer}
+.check:hover{border-color:var(--steel)}
+.check::before{content:"";width:22px;height:22px;border:2px solid var(--steel);border-radius:6px;background:center/16px no-repeat}
+.check[aria-pressed=true]{border-color:var(--crown);background:#0d1533}
+.check[aria-pressed=true]::before{border-color:var(--crown);background-color:var(--crown);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8'/%3E%3C/svg%3E")}
+.check span{grid-column:2;font-weight:400;font-size:17px;line-height:1.45;color:var(--steel)}
+.check[aria-pressed=false] span{display:none}
+table{width:100%;border-collapse:collapse;font-size:16.5px;line-height:1.3}
+caption{padding-bottom:10px;text-align:left;font-weight:650;font-size:18px}
+caption small{display:block;margin-top:2px;font-size:16px;font-weight:400;color:var(--steel)}
+th{padding:6px 10px 6px 0;text-align:left;font-weight:550;color:var(--steel);border-bottom:2px solid var(--rule)}
+td{padding:8px 10px 6px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+th:last-child,td:last-child{padding-right:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;font-size:15px;color:#a5b0ff}
+tr.out td{color:#8492a6}
+tr.out td:not(:nth-child(2)),tr.out span{text-decoration:line-through}
+tr.fix td{color:#fff;font-weight:600}
+.real{margin-top:26px}
+
+.ex{margin-top:26px}
+[data-page] .ex{display:none}
+[data-ex=number] #ex-number,[data-ex=question] #ex-question{display:block}
+.ex>h2{font-size:clamp(26px,3vw,36px);font-stretch:110%}
+.ex .sub{margin-top:8px;max-width:80ch}
+.ex .desk{margin-top:22px}
+#asks .check::before{border-radius:50%;background:center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='%23a7b4c4'%3E%3Ctext x='7' y='11.5' font-size='12' font-weight='700' text-anchor='middle' font-family='sans-serif'%3E%3F%3C/text%3E%3C/svg%3E")}
+#asks .check[aria-disabled=true][aria-pressed=false]{opacity:.45;cursor:default}
+#asks .check[aria-disabled=true][aria-pressed=false]:hover{border-color:var(--rule)}
+.slots{padding:24px clamp(20px,3vw,32px) 28px;border-radius:16px;background:var(--crown);color:#fff}
+.slots h3{font-size:17px;font-weight:550}
+.slots ol{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.slots li{display:grid;align-items:center;min-height:64px;padding:8px 16px;border:2px dashed rgb(255 255 255/.55);border-radius:12px;font-size:clamp(20px,2.1vw,26px);font-weight:700;font-stretch:104%;line-height:1.2}
+.slots li.got{border:2px solid #fff;background:#fff;color:var(--ink);animation:drop .35s cubic-bezier(.2,.9,.25,1)}
+@keyframes drop{from{transform:translateX(24px)}}
+.left{margin-top:18px;font-size:19px;font-weight:600;line-height:1.4}
+.answer .go{margin-top:16px}
+
+/* Outside work */
+.sky{position:relative;min-height:clamp(440px,70svh,620px);margin-top:calc(-1*var(--head));display:grid;align-items:end;padding-bottom:26px;overflow:hidden}
+.night{position:fixed;inset:0;z-index:-1}
+.night img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:20% 44%}
+#outside{position:relative}
+#outside>:not(.night){position:relative}
+#outside::before{content:"";position:absolute;inset:clamp(300px,50svh,460px) 0 0;background:linear-gradient(transparent,rgb(3 6 4/.74) 320px);pointer-events:none}
+[data-page=outside] footer{background:rgb(3 6 4/.74)}
+.sky .wrap{position:relative}
+.sky h1{max-width:min(620px,56vw)}
+.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(28px,5vw,72px);padding-block:8px 44px}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,220px);grid-auto-flow:dense;gap:14px}
+.photos figure{position:relative;border-radius:10px;overflow:hidden}
+.photos .tall{grid-row:span 2}
+.photos img{width:100%;height:100%;object-fit:cover}
+figcaption{position:absolute;inset:auto 0 0;padding:34px 14px 8px;background:linear-gradient(transparent,rgb(0 0 0/.72));color:#fff;font-size:16px;line-height:1.3}
+.ending{position:relative;overflow:hidden}
+
+
+
+.poem{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,520px);gap:26px;padding-block:60px 72px;font-size:18px;line-height:1.55}
+.poem h2{font-size:clamp(30px,4vw,44px)}
+.poem h2+p{margin-top:4px;color:var(--steel)}
+.poem>p{white-space:pre-line;text-wrap:wrap}
+
+/* End of every page */
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 36px;padding-block:28px 34px}
+footer .next{margin-right:auto;font-size:22px;font-weight:700;font-stretch:106%}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+#toast{position:fixed;left:50%;bottom:20px;z-index:20;width:max-content;max-width:calc(100% - 32px);transform:translateX(-50%);padding:12px 20px 10px;border-radius:12px;background:#fff;color:var(--ink);font-weight:600;box-shadow:0 10px 40px rgb(0 0 0/.5)}
+#toast:empty{display:none}
+
+
+@media(max-width:960px){
+  :root{--head:104px}
+  .top .photo::after{background:linear-gradient(var(--ground) 40px,transparent 200px),linear-gradient(transparent 78%,var(--ground))}
+  #try .low .photo{top:88px}
+  body>header{top:-56px}
+  .tabs{scroll-margin-top:-44px}
+  header .wrap{gap:0 18px;flex-wrap:wrap;align-content:center;padding-top:6px}
+  header nav{order:3;width:100%;gap:0 clamp(14px,4.6vw,30px)}
+}
+@media(max-width:860px){
+  .cv{grid-template-columns:1fr}
+  .comeback{grid-template-columns:1fr 1fr}
+  #experience .top .photo{top:70px}
+  .six{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr 1fr}
+  .stops{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .miles::before{right:-28px}
+  .stops li:nth-child(3) .miles::before{right:-28px}
+  .stops li:nth-child(2n) .miles::before{right:0}
+  .tile,.name .tile{aspect-ratio:2/1}
+  .life{grid-template-columns:1fr}
+  .rest{grid-template-columns:1fr 1fr}
+  .rest div:first-child{grid-column:1/-1}
+  .desk{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  body{font-size:17px}
+  h2{font-size:24px}
+  nav a{font-size:16px}
+  header nav{gap:0 clamp(12px,4vw,22px);overflow-x:auto;scrollbar-width:none}
+  .comeback{grid-template-columns:1fr;gap:0}
+  .say{padding:24px 20px}
+  .top .go{max-width:none}
+  .three{grid-template-columns:1fr;gap:18px}
+  .six{grid-template-columns:1fr;gap:22px}
+  .top{display:block;min-height:0;margin-top:0;padding-block:20px 8px}
+  .top h1,.top p{max-width:none}
+  #home h1{font-size:min(17.4vw,84px)}
+  .lead{margin-top:12px;font-size:25px}
+  .top .photo{position:static;display:block;width:auto;margin:6px calc(-1*var(--gut)) 0}
+  .top .photo img,#story .top .photo img{aspect-ratio:1/1;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 80%,transparent)}
+  .top .photo::after{display:none}
+  .lead span{display:inline}
+  .intro{margin-top:4px;font-size:18px}
+  .top h1+.intro{margin-top:14px}
+  .go .btn{flex:1 1 140px}
+  .stops{grid-template-columns:1fr;gap:0;padding-top:14px}
+  .stops li{padding:0 0 36px 28px}
+  .stops li:last-child{padding-bottom:0}
+  .miles{padding:0}
+  .miles::before,.stops li:last-child .miles::before{left:-23px;right:auto;top:12px;bottom:auto;width:3px;height:3px;background:none}
+  .miles::after{left:-28px;top:4px;bottom:auto}
+  .stops li::before{content:"";position:absolute;left:5px;top:10px;bottom:-10px;width:3px;border-radius:3px;background:var(--rule)}
+  .stops li:last-child::before{bottom:0;background:linear-gradient(var(--rule),transparent)}
+  .tile .kn{font-size:44px;line-height:1.35}
+  .stops .name h2{margin-top:4px}
+  #story .top .photo img,#experience .top .photo img{aspect-ratio:5/4}
+  .top.low .photo img{aspect-ratio:16/10}
+  #try .low{min-height:0}
+  #try .low .photo{width:auto}
+  #try .low img{-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 80%,transparent)}
+  .pick{font-size:18px}
+  .low .intro{margin-top:12px}
+  .low .photo{margin-bottom:-14px}
+  .tabs{gap:8px}
+  .tabs a{padding-inline:13px;line-height:40px}
+  header .name{gap:10px}
+  .tile{aspect-ratio:3/2}
+  .name .tile{aspect-ratio:auto;margin-top:2px;place-items:start;background:none}
+  .case{grid-template-columns:1fr}
+  .ask{border-radius:16px 16px 0 0;min-height:150px;padding:20px 20px 44px}
+  .half{border-radius:0 0 16px 16px;min-height:170px;padding:44px 20px 24px;animation-name:fitdown}
+  .half::before{left:50%;top:-24px;margin:0 0 0 -25px}
+  .rest{grid-template-columns:1fr;gap:20px}
+  .mail{padding:18px 18px 20px}
+  .sky h1{max-width:none}
+  .photos{grid-template-columns:1fr 1fr;grid-auto-rows:44vw;gap:10px}
+  .poem{grid-template-columns:1fr;gap:24px}
+  footer .next{width:100%}
+}
+@media(max-width:480px){
+  header nav a[href="#home"],header nav span{display:none}
+}
+@keyframes fitdown{from{transform:translateY(28px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="name" href="#home"><img src="images/face.webp" width="44" height="44" alt="">Manu Yaji</a>
+    <nav aria-label="Pages">
+      <a href="#home">Home</a>
+      <a href="#story">Story</a>
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#try">Try it</a>
+      <a href="#outside">Outside<span> work</span></a>
+    </nav>
+    <a class="btn mailme" href="mailto:manuyaji03@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main>
+
+<section id="home">
+  <div class="top">
+    <div class="wrap">
+      <h1 tabindex="-1">Manu Yaji</h1>
+      <p class="lead"><span>You only have to ask me once.</span> <span>I’ll see it through.</span></p>
+      <picture class="photo">
+        <source media="(max-width:600px)" srcset="images/river-phone.webp">
+        <img src="images/river.webp" width="1500" height="1853" alt="Manu smiling beside the Chicago River at night, with the lit-up skyline and a bridge behind him" style="object-position:50% 84%">
+      </picture>
+      <p class="intro">I’m a business analyst at CDW in Chicago, with 5+ years across software, data and AI. My work runs from analysis to dashboards and AI tools to leading projects, and most of it starts as a small, vague request.</p>
+      <p class="go"><a class="btn" href="#story">Read my story</a><a class="btn line" href="#work">See my projects</a><a class="btn line" href="#experience">My professional journey</a></p>
+    </div>
+  </div>
+  <div class="wrap good">
+    <h2>What I’m good at</h2>
+    <div class="three">
+      <div>
+        <h3>I find the real question</h3>
+        <p>A campaign team kept asking me to refresh the same spreadsheet. They needed numbers that were never out of date, so I offered to build a live dashboard instead.</p>
+        <a href="#work-campaign">The campaign dashboard</a>
+      </div>
+      <div>
+        <h3>I know my way around data</h3>
+        <p>Matching our accounts with AWS’s took three days or more every quarter. I built a dashboard on SQL and Power BI that does it every day.</p>
+        <a href="#work-accounts">The account dashboard</a>
+      </div>
+      <div>
+        <h3>I put AI to work</h3>
+        <p>I helped build an AI agent for more than 1,000 people. I also automated two monthly reports, which went from 6 to 8 hours down to 35 minutes or less.</p>
+        <a href="#work-agent">The AI agent</a>
+      </div>
+      <div>
+        <h3>I lead projects across teams</h3>
+        <p>I led a company-wide fix to how customer names are matched, with an offshore team. On a marketing program that lost two weeks, I reordered the work and we still launched on time.</p>
+        <a href="#work-program">The marketing program</a>
+      </div>
+      <div>
+        <h3>I learn new fields fast</h3>
+        <p>I had never worked on services when I was asked for a services dashboard. I shipped it by the end of that month, and leadership shared it with every brand team.</p>
+        <a href="#work-services">The services dashboard</a>
+      </div>
+      <div>
+        <h3>I check before I send</h3>
+        <p>Before the AI agent went live, I asked it about 100 questions and compared the answers with finance data. I check my own numbers the same way.</p>
+        <a href="#try-number">Check a number with me</a>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <p>“November sales are up 22%.” Would you send that to the whole company?</p>
+      <a class="btn" href="#try-number">Check it first</a>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="top">
+    <div class="wrap">
+      <h1 tabindex="-1">The new person gets to ask the obvious questions</h1>
+      <p class="intro">I’ve been the new person a lot, in new cities and in fields I’d never worked in. I learned to start with the obvious questions, and I never stopped asking them.</p>
+      <div class="photo"><img src="images/ancestral-home.webp" width="1100" height="1232" loading="lazy" alt="A tiled-roof house among coconut and areca palms, with a round, moss-covered well in the yard"></div>
+      <p class="cap">The photo is my family’s ancestral home in Honavar, in July 2021. A month later I moved to Arizona.</p>
+    </div>
+  </div>
+  <ol class="wrap stops">
+    <li class="name">
+      <p class="miles">Where I grew up</p>
+      <div class="tile"><span class="kn" lang="kn" aria-hidden="true">ಹೊನ್ನಾವರ</span></div>
+      <h2>Honavar</h2>
+      <p>I grew up in a small town here, on India’s west coast. Every stop after this one made me the new person again.</p>
+    </li>
+    <li class="name">
+      <p class="miles">201 miles from Honavar</p>
+      <div class="tile"><span class="kn" lang="kn" aria-hidden="true">ಮೈಸೂರು</span></div>
+      <h2>Mysore <span class="when">2014 to 2018</span></h2>
+      <p>I studied electronics and communications engineering at Sri Jayachamarajendra College of Engineering. My first job turned out to be in software.</p>
+    </li>
+    <li class="name">
+      <p class="miles">80 miles from Mysore</p>
+      <div class="tile"><span class="kn" lang="kn" aria-hidden="true">ಬೆಂಗಳೂರು</span></div>
+      <h2>Bangalore <span class="when">2018 to 2020</span></h2>
+      <p>At Deloitte I started as a developer. Six months into a health insurer’s project, I was mostly the one asking the client what they needed. Then I owned the checkout for an appliance maker’s European websites. On launch day I noticed Danish text on the Austrian site and fixed it live.</p>
+    </li>
+    <li>
+      <p class="miles">9,263 miles from Bangalore</p>
+      <div class="tile"><img src="images/eller.webp" width="1300" height="909" loading="lazy" alt="Manu in a suit, smiling behind large red letters that spell Eller, on the steps of the business school"></div>
+      <h2>Tucson <span class="when">2021 to 2023</span></h2>
+      <p>I came to the University of Arizona on a full scholarship, for an MBA and a master’s in information systems in two years. One summer I worked for a manufacturer’s CEO. I found that one part’s orders were being counted twice, so the company was making too many, and I fixed the count.</p>
+    </li>
+    <li>
+      <p class="miles">About 2,100 miles from Tucson</p>
+      <div class="tile"><img src="images/stadium.webp" width="828" height="633" loading="lazy" alt="A full stadium in New Jersey before a Copa América match"></div>
+      <h2>New Jersey <span class="when">After graduation</span></h2>
+      <p>I worked for a start-up that makes transfer pricing software. I learned the subject by interviewing experts in it, then wrote the playbook for using the product. When I joined CDW, I worked remotely from here at first.</p>
+    </li>
+    <li>
+      <p class="miles">About 700 miles from New Jersey</p>
+      <div class="tile"><img src="images/river-tile.webp" width="1100" height="577" loading="lazy" alt="Manu smiling beside the Chicago River at night, looking out at the water"></div>
+      <h2>Chicago <span class="when">Now</span></h2>
+      <p>At CDW I handle requests, ship products and consult on solutions. The hats keep shifting, and I adapt to whatever the work needs.</p>
+    </li>
+  </ol>
+  <div class="wrap">
+    <div class="comeback">
+      <div class="say">
+        <h2>I don’t give up easily</h2>
+        <p>I tore my ACL playing soccer. After surgery and rehab, it took me eight months to start deadlifting again. A year after that, I lifted 265 pounds.</p>
+        <p>When something knocks me down, I do my best to come back from it.</p>
+      </div>
+      <div class="clip">
+        <video id="clip" src="video/deadlift.mp4" poster="images/deadlift.webp" width="1000" height="900" muted loop playsinline preload="none" aria-label="Manu lifting a loaded barbell in a gym, with the words Next rep, best on the wall behind him"></video>
+        <button class="btn" id="play" type="button">Play</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="top low">
+    <div class="wrap">
+      <h1 tabindex="-1">Six requests, and the question behind each</h1>
+      <p class="intro">Most of my work starts with a request that says less than it means.</p>
+      <div class="photo"><img src="images/bridge.webp" width="1616" height="1015" loading="lazy" alt="Manu in an orange jacket on a Chicago bridge at night, looking out over the city"></div>
+    </div>
+  </div>
+  <div class="wrap page">
+    <p class="pick">Here are some examples of my work I’d like to share. Click on a project to learn more:</p>
+    <nav class="tabs" aria-label="Project stories">
+      <a href="#work-campaign">Campaign dashboard</a>
+      <a href="#work-accounts">Account matching</a>
+      <a href="#work-agent">AI agent</a>
+      <a href="#work-devices">Windows devices</a>
+      <a href="#work-services">Services funding</a>
+      <a href="#work-program">Marketing program</a>
+    </nav>
+
+    <article class="case" id="case-campaign">
+      <div class="ask"><h2>They asked</h2><p>Refresh the spreadsheet again.</p></div>
+      <div class="half"><h2>The other half</h2><p>They needed numbers that never go stale.</p></div>
+      <div class="rest">
+        <div><h3>What I decided</h3><p>I could have kept refreshing it. I went to the senior director with a different idea, a live dashboard the team could open whenever they liked, and got a yes.</p></div>
+        <div><h3>What changed</h3><p>It was ready before the campaign started. Sellers could look up which of their accounts counted without asking anyone.</p></div>
+        <div><h3>My part</h3><p>My idea, and I built all of it in Power BI. June 2026.</p></div>
+        <div class="again"><h3>What I’d do differently</h3><p>Ask how often the numbers need to change before I build a spreadsheet. The team would have had the live dashboard sooner.</p></div>
+        <a class="btn line more" href="#work-accounts">Next request: Match this list to our accounts</a>
+      </div>
+    </article>
+
+    <article class="case" id="case-accounts">
+      <div class="ask"><h2>They asked</h2><p>Match this list to our accounts.</p></div>
+      <div class="half"><h2>The other half</h2><p>Everyone needed the same match, one list at a time.</p></div>
+      <div class="rest">
+        <div><h3>What I decided</h3><p>By hand it took three days or more every quarter. I agreed on one set of columns with AWS and built the matching once, for everybody. Partners get their own version. I masked the important data and shared only what they need.</p></div>
+        <div><h3>What changed</h3><p>It updates every day, and business development uses it to find leads.</p></div>
+        <div><h3>My part</h3><p>I mapped the data and built the dashboard with SQL and Power BI. CDW’s engineers helped me load it. April 2026.</p></div>
+        <div class="again"><h3>What I’d do differently</h3><p>Question the manual process after the first quarter, instead of repeating it.</p></div>
+        <a class="btn line more" href="#work-agent">Next request: What sold best this quarter?</a>
+      </div>
+    </article>
+
+    <article class="case" id="case-agent">
+      <div class="ask"><h2>They asked</h2><p>What sold best this quarter?</p></div>
+      <div class="half"><h2>The other half</h2><p>And can I trust the answer?</p></div>
+      <div class="rest">
+        <div><h3>What I decided</h3><p>I tested the agent for a month, five questions a day, against finance data. Where it slipped, I changed how it reads the question and builds the query. I also set the rules for what it won’t share.</p></div>
+        <div><h3>What changed</h3><p>More than 1,000 people can now ask it questions like this one. If someone needs a report, it sends the request to the right analyst.</p></div>
+        <div><h3>My part</h3><p>I was on the team that built it in Microsoft Fabric. I wrote queries for it, tested it and set its data rules. October 2026.</p></div>
+        <div class="again"><h3>What I’d do differently</h3><p>Collect real questions from stakeholders and test the hardest kinds first. Questions about product categories tripped it up early on, and we’d have caught that in week one.</p></div>
+        <a class="btn line more" href="#work-devices">Next request: Show us the Windows device business</a>
+      </div>
+    </article>
+
+    <article class="case" id="case-devices">
+      <div class="ask"><h2>They asked</h2><p>Show us the Windows device business.</p></div>
+      <div class="half"><h2>The other half</h2><p>What else do those customers buy?</p></div>
+      <div class="rest">
+        <div><h3>What I decided</h3><p>Listing every item ran to millions of rows and broke the report. I kept the detail and used Claude to add a page that shows one customer at a time.</p></div>
+        <div><h3>What changed</h3><p>The first people to use it already treat it as the source of truth. It helps them spot customers who are due for new devices.</p></div>
+        <div><h3>My part</h3><p>I planned it, built it in Power BI, and checked the numbers with SQL and finance data. December 2026.</p></div>
+        <div class="again"><h3>What I’d do differently</h3><p>Test with the full data in the first week. We’d have known sooner that listing every item breaks the report.</p></div>
+        <a class="btn line more" href="#work-services">Next request: Track our services funding</a>
+      </div>
+    </article>
+
+    <article class="case" id="case-services">
+      <div class="ask"><h2>They asked</h2><p>Track our services funding.</p></div>
+      <div class="half"><h2>The other half</h2><p>Which customers is the money for?</p></div>
+      <div class="rest">
+        <div><h3>What I decided</h3><p>I had never worked on services, so I learned how the funding works first. The old form and spreadsheet had no link to our customer data. I matched every request to a customer and built the report on top of that.</p></div>
+        <div><h3>What changed</h3><p>It saves the services manager three days of checking every two weeks. Leadership shared it with every brand team.</p></div>
+        <div><h3>My part</h3><p>I mapped the data and built it in Power BI, by the end of the month I was asked. April 2026.</p></div>
+        <div class="again"><h3>What I’d do differently</h3><p>Fix the request form first, so every request names a customer from the start.</p></div>
+        <a class="btn line more" href="#work-program">Next request: Launch this program on time</a>
+      </div>
+    </article>
+
+    <article class="case" id="case-program">
+      <div class="ask"><h2>They asked</h2><p>Launch this program on time.</p></div>
+      <div class="half"><h2>The other half</h2><p>Who still needs to say yes?</p></div>
+      <div class="rest">
+        <div><h3>What I decided</h3><p>The creative work came in two weeks late. I owned the critical path, so I reprioritized the rest of the work around it.</p></div>
+        <div><h3>What changed</h3><p>We still met the launch date.</p></div>
+        <div><h3>My part</h3><p>I ran the critical path of this multimillion-dollar program from start to finish.</p></div>
+        <div class="again"><h3>What I’d do differently</h3><p>Get people aligned early. With so many brands and teams, each with its own focus, some didn’t know about the program, and approvals took a while. Early alignment would have saved time.</p></div>
+      </div>
+    </article>
+
+    <h2 class="also" id="more">More projects</h2>
+    <div class="six">
+      <section>
+        <h3>Data and analysis</h3>
+        <h4>Campaign tracking <span>CDW</span></h4><p>I brought Salesforce campaign data into Power BI. What it showed led to a new go-to-market approach.</p>
+        <h4>Cloud dashboard <span>CDW</span></h4><p>One overview for senior leaders, and a page for each brand team that only that team can open. It covers customers, trends and plan against actuals.</p>
+        <h4>An acquired company’s data <span>CDW</span></h4><p>A VP asked me to work with its leaders on what to send and how to structure it. The data now arrives in one set format.</p>
+      </section>
+      <section>
+        <h3>AI, automation and products</h3>
+        <h4>Two monthly reports <span>CDW, 2026</span></h4><p>They took 6 to 8 hours by hand. I automated both with SQL and Claude, and now they take 35 minutes or less, my checks included.</p>
+        <h4>AI services dashboard <span>CDW, 2026</span></h4><p>It shows leaders which AI services are selling. I built it with Claude, then moved the monthly refresh to Python so it runs without AI.</p>
+        <h4>European checkout <span>Deloitte, 2019 to 2020</span></h4><p>I owned the checkout for a global appliance maker’s websites, added Klarna, Amex, pay later and installments, and A/B tested the pages. Checkout got faster.</p>
+      </section>
+      <section>
+        <h3>Programs and consulting</h3>
+        <h4>Matching customer names <span>CDW, 2026</span></h4><p>I set the rules for matching customer names to accounts, wrote the query, and directed the offshore team that runs it. The whole company uses it.</p>
+        <h4>Health insurer’s Salesforce <span>Deloitte, 2019</span></h4><p>I joined as a developer and moved into business analysis. I scoped requirements with the client, wrote user stories, and worked on encrypting personal data under HIPAA.</p>
+        <h4>Strategy roadmap for Intel <span>MBA, 2022</span></h4><p>I worked with Intel’s director of strategy on market and user research about the metaverse, then presented a roadmap to Intel leaders.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="top">
+    <div class="wrap">
+      <h1 tabindex="-1">I run the numbers, build the tools and lead the projects</h1>
+      <p class="intro">I’ve spent 5+ years in software, data and AI, first at Deloitte, then at a start-up, and now at CDW. These days I mostly work in SQL, Power BI, Python, Microsoft Fabric and Claude.</p>
+      <div class="photo"><img src="images/doorway.webp" width="1500" height="1147" loading="lazy" alt="Manu standing in a museum doorway, smiling, in a black hoodie and jeans"></div>
+    </div>
+  </div>
+  <div class="wrap cv">
+    <div>
+      <h2>Where I’ve worked</h2>
+      <article class="job">
+        <header><h3>CDW</h3><p class="when">Orch Business Analyst, April 2024 to now</p></header>
+        <div>
+          <p>I take on ambiguous problems, brainstorm ideas with the people who have them, and come up with solutions.</p>
+          <ul>
+            <li>Helped build an AI agent that answers business questions for more than 1,000 people.</li>
+            <li>Built the dashboards that brand teams and senior leaders use to follow campaigns and the cloud, services and device businesses. One replaced 3+ days of manual matching every quarter.</li>
+            <li>Led a company-wide fix to how customer names are matched to accounts, and directed the offshore team that runs it.</li>
+            <li>Kept a multimillion-dollar marketing program on schedule after a two-week delay.</li>
+            <li>Worked with the leaders of a company CDW acquired, so its data now arrives in one set format.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <header><h3>Integral Technologies</h3><p class="when">Business Analyst, September 2023 to April 2024</p></header>
+        <p>At this start-up I interviewed transfer pricing experts to help scope the product, tested the software, wrote its playbook, prepared decks for the CEO, and directed a designer on the website redesign.</p>
+      </article>
+      <article class="job">
+        <header><h3>Alicat Scientific</h3><p class="when">Data Analysis Intern, June to July 2022</p></header>
+        <p>I worked directly for the CEO. I built the data pipelines and dashboards that showed which parts were selling and what needed to be made.</p>
+      </article>
+      <article class="job">
+        <header><h3>Deloitte</h3><p class="when">Business Technology Analyst, October 2018 to June 2020</p></header>
+        <div>
+          <p>I worked on client projects in industrial technology, health insurance and e-commerce.</p>
+          <ul>
+            <li>Owned the checkout for a global appliance maker’s European websites, from development to launch, in a program with 100+ developers.</li>
+            <li>Built the checkout, delivery and payment pages in Node.js. A/B tested checkout and payment, and checkout got faster.</li>
+            <li>Added Klarna, Amex, pay later and installments, and worked with UK stakeholders on which options each country got.</li>
+            <li>Caught wrong currencies and Danish text on the Austrian site on launch day, fixed both live, and was commended by my manager and the UK team.</li>
+            <li>Was the project’s point of contact in India for four months.</li>
+            <li>Joined a US health insurer’s Salesforce project as a developer and moved into business analysis. Scoped requirements with the client, wrote user stories, and worked with the data team on encrypting personal data under HIPAA.</li>
+            <li>Built Salesforce Lightning pages for a global industrial and technology company.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="side">
+      <h2>What I work with</h2>
+      <section class="skill"><h3>Data</h3><p>SQL, Python, DAX, Power BI, Microsoft Fabric, Tableau, Looker, Excel, data modeling</p></section>
+      <section class="skill"><h3>AI</h3><p>Claude, AI agents, prompt design, testing answers against real data</p></section>
+      <section class="skill"><h3>Product</h3><p>User stories, user research, roadmaps, A/B testing, acceptance testing, launches</p></section>
+      <section class="skill"><h3>Programs</h3><p>Planning, backlogs, offshore teams, business reviews, Scrum, Jira, Asana</p></section>
+      <section class="skill"><h3>Consulting</h3><p>Interviews, requirements, market research, fixing processes, presenting to leaders</p></section>
+      <section class="skill"><h3>Tools</h3><p>Salesforce, ServiceNow, Figma, Git, SharePoint, PowerPoint, Node.js, HTML, CSS</p></section>
+      <h2>Education</h2>
+      <section><h3>University of Arizona</h3><p>MBA and MS in Management Information Systems, 2021 to 2023. Both in two years, on a full scholarship, through Eller’s Technology Leadership Program.</p></section>
+      <section><h3>Sri Jayachamarajendra College of Engineering</h3><p>BE in Electronics and Communications Engineering, 2014 to 2018</p></section>
+      <h2>Certificates</h2>
+      <section><p>Certified Scrum Product Owner</p><p>AI Fluency: Framework &amp; Foundations</p><p>McKinsey.org Forward Program</p><p>Product Management: Building a Product Roadmap</p></section>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="top low">
+    <div class="wrap">
+      <h1 tabindex="-1">Try a minute of my job</h1>
+      <p class="intro">Here are two short exercises, based on what I do at work.</p>
+      <div class="photo"><img src="images/coast.webp" width="1900" height="1140" loading="lazy" alt="Footprints in a sand dune above a coastal road, with the sea and green hills behind"></div>
+    </div>
+  </div>
+  <div class="wrap page">
+    <p class="pick">Let’s go over some hypothetical scenarios:</p>
+    <nav class="tabs" aria-label="Exercises">
+      <a href="#try-number">Check a number</a>
+      <a href="#try-question">Find the other half</a>
+    </nav>
+    <article class="ex" id="ex-number">
+    <h2>Would you send this number?</h2>
+    <p class="sub">It’s the first of December, and everyone wants to know how November went. The draft is ready. The company and its orders are made up, but I’ve run into all three of the mistakes in them at work.</p>
+    <div class="desk">
+      <div>
+        <div class="mail">
+          <p class="subject">Draft: November sales</p>
+          <p class="body" id="body"></p>
+          <p class="notes" id="notes"></p>
+          <div class="bars" id="bars"></div>
+          <p class="go"><button class="btn" id="check" type="button">Check it first</button><button class="btn line" id="send" type="button">Send it</button></p>
+          <p class="verdict" id="verdict" role="status"></p>
+        </div>
+        <div class="checks" id="checks"></div>
+      </div>
+      <div>
+      <table>
+        <caption>November orders <small>A made-up outdoor gear company</small></caption>
+        <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table>
+      <p class="real">I do this for real every month. Two reports that took me 6 to 8 hours by hand now take 35 minutes or less. Claude does the work, I check the numbers, and nothing goes out until I say so.</p>
+      </div>
+    </div>
+    </article>
+    <article class="ex" id="ex-question">
+    <h2>What would you ask?</h2>
+    <p class="sub">A request comes in, and it’s only half a question. You can ask three things before you start building. This company is made up, but most of my projects start this way.</p>
+    <div class="desk">
+      <div>
+        <div class="mail">
+          <p class="subject">From the head of customer care</p>
+          <p class="body">Can you build us a dashboard of all our customers? We need it by Friday.</p>
+        </div>
+        <div class="checks" id="asks"></div>
+      </div>
+      <div class="answer">
+        <div class="slots">
+          <h3>The other half</h3>
+          <ol id="slots"></ol>
+        </div>
+        <p class="left" id="left" role="status"></p>
+        <p class="go"><button class="btn" id="rest" type="button" hidden>Show me the rest</button><button class="btn line" id="again" type="button" hidden>Start again</button></p>
+      </div>
+    </div>
+    </article>
+  </div>
+</section>
+
+<section id="outside">
+  <div class="night"><img src="images/aurora.webp" width="1500" height="1360" loading="lazy" alt="Manu’s silhouette under green and violet northern lights and a sky full of stars"></div>
+  <div class="sky">
+    <div class="wrap"><h1 tabindex="-1">Mountains, match days and a few poems</h1></div>
+  </div>
+  <div class="wrap life">
+    <p>Ask me about cars, fragrances, shoes, the gym or tiramisu and we’ll be there a while. I watch Throttle House, carwow and The Grand Tour, I collect fragrances and shoes, and I love food, both eating it and cooking it. Tiramisu is the one I’ll argue about.</p>
+    <p>I like to read, learn and try new things, and then put them to use. In The Avengers, someone asks Tony Stark when he became an expert in thermonuclear astrophysics. “Last night,” he says. That’s how I like to learn.</p>
+    <p>I’ll watch almost any sport, best of all with friends and plenty of opinions. My teams are Manchester United, Royal Challengers Bengaluru and the Chicago Bears, and all three have taught me patience. RCB made me wait 18 years for a title, and I watched every one of them. United and the Bears are still working on it. I’m the friend who says “this is our year” every year, and no matter the heartbreak, I show up for the next match. Playing soccer taught me the rest: everyone has a position, and the pass matters as much as the goal.</p>
+    <p>I hike and travel whenever I can, and I’ll say yes to most plans, skydiving included. Some weekends I go out to volunteer, pitching in alongside people I’ve only just met. Back on the ground, I keep an eye on the stock market.</p>
+  </div>
+  <div class="wrap photos">
+    <figure class="tall"><img src="images/cliff.webp" width="1200" height="1440" loading="lazy" style="object-position:94% 50%" alt="Manu standing on a rocky ledge high above a turquoise mountain lake"><figcaption>A long way up, August 2026</figcaption></figure>
+    <figure><img src="images/skydive.webp" width="600" height="450" loading="lazy" alt="Manu in free fall on a tandem skydive, with the coast far below"><figcaption>Skydiving</figcaption></figure>
+    <figure class="tall"><img src="images/pier.webp" width="1000" height="1000" loading="lazy" style="object-position:64% 50%" alt="Manu leaning on a white pier railing, with waves and pink clouds behind him"><figcaption>Winter sea, December 2025</figcaption></figure>
+    <figure class="tall"><img src="images/museum.webp" width="1000" height="1529" loading="lazy" style="object-position:50% 60%" alt="Manu sitting on a bench in a museum, under a glowing blue sculpture of a tree"><figcaption>At the museum, December 2026</figcaption></figure>
+    <figure><img src="images/glacier.webp" width="1000" height="747" loading="lazy" alt="A stony trail leading to a glacier lake under a wall of rock"><figcaption>The trail to a glacier, August 2026</figcaption></figure>
+  </div>
+  <div class="ending">
+  
+  <div class="wrap poem">
+    <div><h2>Seasons</h2><p>A poem I wrote</p></div>
+<p>It was the farthest of summer
+When he first saw her
+Shining bright in a crowded hall
+Time moved on and then came fall
+He fell first, she fell harder
+Both were like fools who didn’t know love</p>
+<p>On the eve of Christmas
+He confessed to her
+Of how she felt home in a world unknown
+And then came spring
+He saw her grow
+Set to leave and spread her wings</p>
+<p>Seasons changed
+But they held on
+Facing the tides of the changing times
+Standing together
+Knowing the end
+Bracing to part with a sweet goodbye</p>
+<p>And then it came
+The summer of departures
+In a place all familiar with time stood still
+He bid farewell to his summer queen
+Who shielded him from the scorching sun
+And sent him off with a broken smile</p>
+<p>Time moved on and thus came fall
+The hearts moved on
+She was his summer queen
+And he her warm spring
+Were now left with the memories
+Of seasons gone by</p>
+  </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="next" id="next" href="#story">Next: my story</a>
+    <a class="mailme" href="mailto:manuyaji03@gmail.com">manuyaji03@gmail.com</a>
+    <a href="https://www.linkedin.com/in/manu-yaji">linkedin.com/in/manu-yaji</a>
+  </div>
+</footer>
+<p id="toast" role="status"></p>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+
+  // ---------- Pages ----------
+  const next = {home: ['story', 'my story'], story: ['work', 'my projects'], work: ['experience', 'my experience'], experience: ['try', 'try a minute of my job'], try: ['outside', 'outside work'], outside: ['home', '']};
+  const names = {home: '', story: 'Story, ', work: 'Projects, ', experience: 'Experience, ', try: 'Try it, ', outside: 'Outside work, '};
+  const paint = () => {
+    const {page} = root.dataset;
+    for (const a of document.querySelectorAll('header nav a')) a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    for (const a of document.querySelectorAll('.tabs a')) ['#work-' + root.dataset.case, '#try-' + root.dataset.ex].includes(a.hash) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    $('next').hash = next[page][0];
+    $('next').textContent = next[page][1] ? 'Next: ' + next[page][1] : 'Back to the start';
+    document.title = names[page] + 'Manu Yaji portfolio';
+  };
+  paint();
+  if (location.hash === '#work-more') $('more').scrollIntoView();
+  const scrolled = () => root.toggleAttribute('data-scrolled', scrollY > 12);
+  scrolled();
+  addEventListener('scroll', scrolled, {passive: true});
+  addEventListener('hashchange', () => {
+    $('clip').pause();
+    const {page, case: story} = root.dataset;
+    readHash();
+    paint();
+    if (location.hash === '#work-more') { $('more').scrollIntoView(); return; }
+    if (root.dataset.page === page) {
+      // Same page: if the next request was picked from below, bring it back into view.
+      const tabs = document.querySelector('#work .tabs');
+      if (root.dataset.case !== story && tabs.getBoundingClientRect().top < 48) tabs.scrollIntoView();
+      return;
+    }
+    scrollTo(0, 0);
+    document.querySelector('#' + root.dataset.page + ' h1').focus({preventScroll: true});
+  });
+
+  // ---------- Email: open the mail app and copy the address too ----------
+  let hide;
+  const toast = text => { $('toast').textContent = text; clearTimeout(hide); hide = setTimeout(() => { $('toast').textContent = ''; }, 6000); };
+  for (const a of document.querySelectorAll('.mailme')) a.addEventListener('click', () => {
+    const address = 'manuyaji03@gmail.com';
+    Promise.resolve().then(() => navigator.clipboard.writeText(address)).then(() => toast('Copied: ' + address), () => toast('Write to me at ' + address));
+  });
+
+  // ---------- The deadlift clip plays only when asked ----------
+  $('play').addEventListener('click', () => { $('clip').paused ? $('clip').play().catch(() => {}) : $('clip').pause(); });
+  for (const e of ['play', 'pause']) $('clip').addEventListener(e, () => { $('play').textContent = e === 'play' ? 'Pause' : 'Play'; });
+
+  // ---------- Try it: a month of made-up orders with three mistakes in them ----------
+  const lastNovember = 182000, dollarsPerKrone = 0.15;
+  const orders = [
+    // number, customer as typed, item, amount, currency
+    [1041, 'Alder & Co', 'Tents', 14900, 'USD'],
+    [1042, 'Pine Street Outfitters', 'Sleeping bags', 8600, 'USD'],
+    [1042, 'Pine Street Outfitters', 'Sleeping bags', 8600, 'USD'],
+    [1043, 'Nordlys Sport', 'Jackets', 48000, 'DKK'],
+    [1044, 'Blue Heron Rentals', 'Paddles', 5200, 'USD'],
+    [1044, 'Blue Heron Rentals', 'Paddles', 5200, 'USD'],
+    [1045, 'Alder and Company', 'Lanterns', 12300, 'USD'],
+    [1046, 'Tern Harbor Kayaks', 'Kayaks', 31200, 'USD'],
+    [1047, 'Granite Peak Guides', 'Climbing rope', 22400, 'USD'],
+    [1048, 'ALDER CO.', 'Camp stoves', 9750, 'USD'],
+    [1049, 'Maple Lane Camps', 'Tents', 19850, 'USD'],
+    [1050, 'Fox Hollow Store', 'Boots', 17640, 'USD'],
+    [1051, 'Blue Heron Rentals', 'Kayaks', 18400, 'USD']
+  ].map(([no, customer, item, amount, currency]) => ({no, customer, item, amount, currency}));
+  const sameAs = {'Alder and Company': 'Alder & Co', 'ALDER CO.': 'Alder & Co'};
+  const checks = [
+    {id: 'twice', ask: 'Is any order in here twice?', found: 'Two were. At a manufacturer, I found a part whose orders were counted twice, so they kept making too many.'},
+    {id: 'money', ask: 'Is every amount in dollars?', found: 'One was in Danish kroner. I once caught the wrong currency on a live checkout, on launch day.'},
+    {id: 'names', ask: 'Is each customer listed once?', found: 'One was in here under three names. At CDW I led the fix for how customer names get matched to accounts.'}
+  ];
+  const on = {twice: false, money: false, names: false};
+  const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+
+  const work = on => {
+    const seen = new Set(), byCustomer = {};
+    let total = 0;
+    const rows = orders.map(o => {
+      const row = {...o, value: o.amount, note: '', cls: ''};
+      if (on.twice && seen.has(o.no)) { row.value = 0; row.note = 'Entered twice'; row.cls = 'out'; }
+      seen.add(o.no);
+      if (on.money && o.currency === 'DKK') { row.value = o.amount * dollarsPerKrone; row.note = o.amount.toLocaleString('en-US') + ' Danish kroner'; row.cls = 'fix'; }
+      if (on.names && (sameAs[o.customer] || Object.values(sameAs).includes(o.customer))) {
+        row.name = sameAs[o.customer] || o.customer; row.cls = 'fix';
+        if (sameAs[o.customer]) row.note = 'Listed as ' + o.customer;
+      }
+      const who = row.name || o.customer;
+      byCustomer[who] = (byCustomer[who] || 0) + row.value;
+      total += row.value;
+      return row;
+    });
+    const top = Object.entries(byCustomer).sort((a, b) => b[1] - a[1])[0][0];
+    const change = Math.round((total / lastNovember - 1) * 100);
+    return {rows, total, top, change, words: change > 0 ? 'up ' + change + '%' : change < 0 ? 'down ' + -change + '%' : 'level'};
+  };
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+  const draw = () => {
+    const r = work(on), done = checks.every(c => on[c.id]);
+    $('body').replaceChildren('November sales came to ', el('b', usd(r.total)), ', ', el('b', r.words), r.change ? ' on' : ' with', ' last November. Our biggest customer was ', el('b', r.top), '.');
+    $('notes').textContent = [
+      on.twice && 'I took out two orders that were entered twice.',
+      on.money && 'One order was in Danish kroner, so I converted it.',
+      on.names && 'Alder & Co was listed under three names. I put them together.'
+    ].filter(Boolean).join(' ');
+    const max = work({}).total;
+    $('bars').replaceChildren(...[['Last November', lastNovember, ''], ['This November', r.total, 'now']].flatMap(([label, n, cls]) => {
+      const box = el('span'), bar = el('i', null, cls);
+      bar.style.width = n / max * 100 + '%';
+      box.append(bar);
+      return [el('span', label), box, el('span', usd(n))];
+    }));
+    $('orders').replaceChildren(...r.rows.map(o => {
+      const tr = el('tr', null, o.cls), who = el('td');
+      who.append(el('span', o.name || o.customer));
+      if (o.note) who.append(el('small', o.note));
+      const fixed = on.money && o.currency === 'DKK';
+      tr.append(el('td', o.no), who, el('td', o.item), el('td', (fixed ? o.value : o.amount).toLocaleString('en-US') + ' ' + (fixed ? 'USD' : o.currency)));
+      return tr;
+    }));
+    for (const c of checks) $('check-' + c.id).setAttribute('aria-pressed', on[c.id]);
+    $('check').hidden = done;
+    $('send').className = done ? 'btn' : 'btn line';
+  };
+
+  $('checks').append(...checks.map(c => {
+    const b = el('button', c.ask, 'check');
+    b.type = 'button'; b.id = 'check-' + c.id;
+    b.append(el('span', c.found));
+    b.addEventListener('click', () => { on[c.id] = !on[c.id]; $('verdict').textContent = ''; draw(); });
+    return b;
+  }));
+  $('check').addEventListener('click', () => {
+    $('verdict').textContent = '';
+    const left = checks.filter(c => !on[c.id]);
+    left.forEach((c, i) => setTimeout(() => { on[c.id] = true; draw(); if (i === left.length - 1) $('send').focus({preventScroll: true}); }, i * 700));
+  });
+  $('send').addEventListener('click', () => {
+    const now = work(on), right = work({twice: true, money: true, names: true});
+    $('verdict').textContent = checks.every(c => on[c.id])
+      ? 'That one I’d send. The number is right, and the email says what I changed.'
+      : now.words !== right.words ? 'You’d have told everyone sales were ' + now.words + '. They were ' + right.words + '.'
+      : 'The total is right now, but the biggest customer isn’t.';
+  });
+  draw();
+
+  // ---------- Try it: three questions to find what a request is really for ----------
+  const asks = [
+    {ask: 'How many charts would you like?', reply: 'As many as fit, I guess?'},
+    {ask: 'What will you do with it?', reply: 'Call customers before we lose them. Two big ones left last month and nobody noticed.', slot: 2},
+    {ask: 'Which colors do you like?', reply: 'Blue is nice.'},
+    {ask: 'Who will open it, and when?', reply: 'Just me. Monday mornings, for about five minutes.', slot: 0},
+    {ask: 'Can it wait a week?', reply: 'No. Friday, please.'},
+    {ask: 'What do you look at today?', reply: 'A spreadsheet of 4,000 customers. I scroll until something looks wrong.', slot: 1}
+  ];
+  const needs = ['An email every Monday', 'with ten customers instead of 4,000', 'who’ve gone quiet and need a call'];
+  let asked = [], shown = false;
+  const drawAsks = () => {
+    const found = needs.filter((_, i) => asked.some(a => asks[a].slot === i)).length, over = asked.length === 3;
+    asks.forEach((a, i) => {
+      const b = $('ask-' + i);
+      b.setAttribute('aria-pressed', asked.includes(i) || (shown && a.slot != null));
+      b.setAttribute('aria-disabled', over || asked.includes(i));
+    });
+    $('slots').replaceChildren(...needs.map((text, i) => {
+      const got = shown || asked.some(a => asks[a].slot === i);
+      return el('li', got ? text : '?', got ? 'got' : '');
+    }));
+    const left = 3 - asked.length;
+    $('left').textContent = !over ? (left === 3 ? 'You have three questions.' : left === 2 ? 'Two questions left.' : 'One question left.')
+      : found === 3 ? 'You found the other half. They asked for every customer on a screen. They needed ten names on a Monday.'
+      : shown ? 'That’s the other half: ten names on a Monday, and no dashboard at all.'
+      : found === 2 ? 'Close. You found two of the three things that mattered.'
+      : found === 1 ? 'You found one of the three things that mattered. The dashboard would have looked good, and they’d still be scrolling through 4,000 names.'
+      : 'You’d have built a lovely blue dashboard that nobody opens.';
+    $('rest').hidden = !over || found === 3 || shown;
+    $('again').hidden = !asked.length;
+  };
+  $('asks').append(...asks.map((a, i) => {
+    const b = el('button', a.ask, 'check');
+    b.type = 'button'; b.id = 'ask-' + i;
+    b.append(el('span', '“' + a.reply + '”'));
+    b.addEventListener('click', () => {
+      if (asked.length === 3 || asked.includes(i)) return;
+      asked.push(i); drawAsks();
+      if (asked.length === 3) $('left').scrollIntoView({block: 'nearest'});
+    });
+    return b;
+  }));
+  $('rest').addEventListener('click', () => { shown = true; drawAsks(); $('again').focus({preventScroll: true}); });
+  $('again').addEventListener('click', () => { asked = []; shown = false; drawAsks(); $('ask-0').focus({preventScroll: true}); });
+  drawAsks();
+}
+</script>
+</body>
+</html>
